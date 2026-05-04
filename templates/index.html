@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Resume Builder</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --primary: #2563eb;
+    --primary-dark: #1e40af;
+    --bg-start: #f3f4f6;
+    --bg-end: #e5e7eb;
+    --surface: #ffffff;
+    --text: #1f2937;
+    --text-light: #6b7280;
+    --border: #e5e7eb;
+    --error: #ef4444;
+    --success: #10b981;
+    --code-bg: #1e293b;
+    --code-fg: #e2e8f0;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: 'Inter', sans-serif;
+    background: linear-gradient(135deg, var(--bg-start), var(--bg-end));
+    margin: 0;
+    color: var(--text);
+    min-height: 100vh;
+    padding: 2rem 1rem;
+  }
+  .container {
+    background: var(--surface);
+    padding: 2.5rem;
+    border-radius: 16px;
+    box-shadow: 0 20px 25px -5px rgba(0,0,0,.1), 0 10px 10px -5px rgba(0,0,0,.04);
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  h1 {
+    text-align: center;
+    margin: 0 0 .5rem;
+    font-size: 2rem;
+    font-weight: 700;
+    letter-spacing: -.025em;
+  }
+  .subtitle {
+    text-align: center;
+    color: var(--text-light);
+    margin: 0 0 2rem;
+  }
+  details.instructions {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1rem 1.25rem;
+    margin-bottom: 1.5rem;
+  }
+  details.instructions summary {
+    cursor: pointer;
+    font-weight: 600;
+    color: var(--primary-dark);
+  }
+  details.instructions[open] summary { margin-bottom: .75rem; }
+  details.instructions p, details.instructions li { font-size: .9rem; line-height: 1.5; }
+  details.instructions code {
+    background: var(--code-bg);
+    color: var(--code-fg);
+    padding: 1px 6px;
+    border-radius: 4px;
+    font-size: .85em;
+    font-family: 'Menlo','Monaco','Courier New',monospace;
+  }
+  details.instructions pre {
+    background: var(--code-bg);
+    color: var(--code-fg);
+    padding: .75rem 1rem;
+    border-radius: 8px;
+    overflow-x: auto;
+    font-size: .8rem;
+    font-family: 'Menlo','Monaco','Courier New',monospace;
+  }
+  form { display: flex; flex-direction: column; gap: 1.25rem; }
+  label { display: block; font-weight: 600; margin-bottom: .5rem; font-size: .95rem; }
+  .field-help { font-size: .8rem; color: var(--text-light); margin-top: .25rem; }
+  input[type="file"] {
+    width: 100%;
+    padding: .75rem;
+    border: 2px dashed var(--border);
+    border-radius: 12px;
+    background: #f9fafb;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  input[type="file"]:hover { border-color: var(--primary); }
+  textarea {
+    width: 100%;
+    min-height: 320px;
+    padding: 1rem;
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    font-family: 'Menlo','Monaco','Courier New',monospace;
+    font-size: .85rem;
+    resize: vertical;
+    background: #f9fafb;
+    transition: border-color .2s, box-shadow .2s, background .2s;
+  }
+  textarea:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px rgba(37,99,235,.1);
+    background: #fff;
+  }
+  .button-row { display: flex; gap: .75rem; flex-wrap: wrap; }
+  button {
+    padding: .9rem 1.25rem;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 600;
+    font-family: inherit;
+    transition: background-color .2s, transform .1s;
+  }
+  button.primary { background: var(--primary); color: #fff; flex: 2; }
+  button.primary:hover { background: var(--primary-dark); }
+  button.secondary { background: #fff; color: var(--primary); border: 2px solid var(--primary); flex: 1; }
+  button.secondary:hover { background: #eff6ff; }
+  button:disabled { opacity: .6; cursor: not-allowed; transform: none; }
+  .status {
+    padding: .85rem 1rem;
+    border-radius: 10px;
+    font-size: .9rem;
+    display: none;
+  }
+  .status.show { display: block; }
+  .status.success { background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; }
+  .status.error { background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; }
+  .status.info { background: #eff6ff; color: #1e40af; border: 1px solid #bfdbfe; }
+  .keys-list {
+    margin-top: .5rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: .35rem;
+  }
+  .key-tag {
+    background: #1e293b;
+    color: #e2e8f0;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-family: 'Menlo','Monaco','Courier New',monospace;
+    font-size: .75rem;
+  }
+  .footer {
+    margin-top: 2rem;
+    text-align: center;
+    font-size: .85rem;
+    color: var(--text-light);
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>Resume Builder</h1>
+  <p class="subtitle">Upload your <strong>own</strong> .docx template and JSON data. Get a polished resume back.</p>
+
+  <details class="instructions">
+    <summary>How to prepare your template (read this first)</summary>
+    <p>Open your resume in Word and replace the parts you want to fill from JSON with Jinja2 placeholders:</p>
+    <ul>
+      <li>For a <strong>single value</strong>, use {% raw %}<code>{{ KEY }}</code>{% endraw %} — example: {% raw %}<code>Environment: {{ BCBS_ENV }}</code>{% endraw %}</li>
+      <li>For a <strong>bullet list</strong>, wrap a paragraph with a paragraph-level for-loop (note the <code>p</code> after <code>%</code>):</li>
+    </ul>
+    <pre>{% raw %}Responsibilities:
+{%p for b in BCBS_BULLETS %}
+{{ b }}
+{%p endfor %}{% endraw %}</pre>
+    <p>The {% raw %}<code>{%p ... %}</code>{% endraw %} syntax tells <code>docxtpl</code> to remove the surrounding paragraph after rendering — without the <code>p</code>, you get blank paragraphs between every bullet.</p>
+    <p>The keys (<code>BCBS_ENV</code>, <code>BCBS_BULLETS</code>, etc.) are entirely yours — pick whatever makes sense for your resume. They just have to match the keys in your JSON.</p>
+    <p>You can use <code>**bold text**</code> inside JSON strings — it'll render as <strong>bold</strong> in the docx.</p>
+    <p><strong>Tip:</strong> click <em>Inspect template</em> below after uploading to see exactly which keys your JSON must contain.</p>
+  </details>
+
+  <form id="generate-form" enctype="multipart/form-data">
+    <div>
+      <label for="template">1. Your .docx template</label>
+      <input type="file" name="template" id="template" accept=".docx" required />
+      <div class="field-help">Must contain Jinja2 placeholders like {% raw %}<code>{{ KEY }}</code> and <code>{%p for x in LIST %}</code>{% endraw %}.</div>
+    </div>
+
+    <div>
+      <label for="json_data">2. Your JSON data</label>
+      <textarea
+        name="json_data"
+        id="json_data"
+        placeholder='{
+  "SUMMARY": [
+    "**AI/ML Engineer** with 10+ years...",
+    "Strong expertise in..."
+  ],
+  "BCBS_BULLETS": [
+    "Designed and deployed **GenAI solutions on GCP**...",
+    "Built **Vertex AI Pipelines**..."
+  ],
+  "BCBS_ENV": "Python, TensorFlow, Vertex AI, BigQuery..."
+}'
+        required></textarea>
+      <div class="field-help">Top-level keys must match the placeholders in your template.</div>
+    </div>
+
+    <div class="status" id="status"></div>
+
+    <div class="button-row">
+      <button type="button" class="secondary" id="inspect-btn">Inspect template</button>
+      <button type="submit" class="primary" id="generate-btn">Generate Resume</button>
+    </div>
+  </form>
+
+  <div class="footer">Stateless · No data stored on the server</div>
+</div>
+
+<script>
+  const form = document.getElementById('generate-form');
+  const inspectBtn = document.getElementById('inspect-btn');
+  const generateBtn = document.getElementById('generate-btn');
+  const statusEl = document.getElementById('status');
+  const templateInput = document.getElementById('template');
+
+  function showStatus(msg, kind) {
+    statusEl.className = 'status show ' + kind;
+    statusEl.innerHTML = msg;
+  }
+  function clearStatus() {
+    statusEl.className = 'status';
+    statusEl.innerHTML = '';
+  }
+
+  inspectBtn.addEventListener('click', async () => {
+    clearStatus();
+    if (!templateInput.files.length) {
+      showStatus('Please choose a .docx template first.', 'error');
+      return;
+    }
+    inspectBtn.disabled = true;
+    inspectBtn.textContent = 'Inspecting...';
+    try {
+      const fd = new FormData();
+      fd.append('template', templateInput.files[0]);
+      const resp = await fetch('/inspect', { method: 'POST', body: fd });
+      const data = await resp.json();
+      if (!resp.ok) {
+        showStatus('Error: ' + (data.error || 'unknown'), 'error');
+        return;
+      }
+      if (!data.keys.length) {
+        showStatus('No Jinja2 placeholders found in this template. Add {% raw %}<code>&#123;&#123; KEY &#125;&#125;</code>{% endraw %} markers in Word and re-upload.', 'info');
+        return;
+      }
+      const tags = data.keys.map(k => `<span class="key-tag">${k}</span>`).join('');
+      showStatus(
+        `Your JSON must contain these top-level keys:<div class="keys-list">${tags}</div>`,
+        'success'
+      );
+    } catch (e) {
+      showStatus('Error: ' + e.message, 'error');
+    } finally {
+      inspectBtn.disabled = false;
+      inspectBtn.textContent = 'Inspect template';
+    }
+  });
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    clearStatus();
+    generateBtn.disabled = true;
+    generateBtn.textContent = 'Generating...';
+    try {
+      const fd = new FormData(form);
+      const resp = await fetch('/generate', { method: 'POST', body: fd });
+      if (!resp.ok) {
+        const text = await resp.text();
+        showStatus('Error: ' + text, 'error');
+        return;
+      }
+      const blob = await resp.blob();
+      // Pull filename from Content-Disposition if present.
+      const cd = resp.headers.get('Content-Disposition') || '';
+      const m = cd.match(/filename\*?=(?:UTF-8'')?\"?([^\";]+)\"?/i);
+      const filename = m ? decodeURIComponent(m[1]) : 'Resume.docx';
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      showStatus('Resume generated and downloaded.', 'success');
+    } catch (e) {
+      showStatus('Error: ' + e.message, 'error');
+    } finally {
+      generateBtn.disabled = false;
+      generateBtn.textContent = 'Generate Resume';
+    }
+  });
+</script>
+</body>
+</html>

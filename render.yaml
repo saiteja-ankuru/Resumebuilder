@@ -1,0 +1,17 @@
+# Render deployment config.
+# Push this repo to GitHub, then on Render: New + → Blueprint → connect repo.
+services:
+  - type: web
+    name: resume-builder
+    runtime: python
+    plan: free
+    buildCommand: "pip install -r requirements.txt"
+    startCommand: "gunicorn app:app --workers 2 --threads 2 --timeout 60 --bind 0.0.0.0:$PORT"
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.11.9"
+      - key: FLASK_SECRET_KEY
+        generateValue: true
+      - key: MAX_UPLOAD_MB
+        value: "5"

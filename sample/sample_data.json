@@ -1,0 +1,19 @@
+{
+  "SUMMARY": [
+    "**Senior Software Engineer** with 8+ years building scalable backend systems.",
+    "Strong expertise in **Python, Go, and distributed systems** at production scale.",
+    "Proven track record delivering high-performance APIs serving millions of requests."
+  ],
+  "ACME_BULLETS": [
+    "Designed and built **microservices on Kubernetes**, handling 10K req/s.",
+    "Migrated monolith to **event-driven architecture using Kafka**, reducing latency by 40%.",
+    "Led a team of 5 engineers delivering critical payment infrastructure."
+  ],
+  "ACME_ENV": "Python, FastAPI, Kafka, Kubernetes, PostgreSQL, Redis, AWS, Terraform.",
+  "GLOBEX_BULLETS": [
+    "Built REST APIs in **Go and Python** for internal tooling.",
+    "Implemented CI/CD pipelines with **GitHub Actions and Docker**.",
+    "Mentored junior engineers on system design and code review practices."
+  ],
+  "GLOBEX_ENV": "Go, Python, Docker, GitHub Actions, MySQL, GCP."
+}
