@@ -2,7 +2,7 @@
 # Push this repo to GitHub, then on Render: New + → Blueprint → connect repo.
 services:
   - type: web
-    name: resume-builder
+    name: resume-customizer
     runtime: python
     plan: free
     buildCommand: "pip install -r requirements.txt"
